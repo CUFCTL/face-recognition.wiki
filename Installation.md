@@ -49,7 +49,7 @@ At this point you should be able to build and run `face-rec` for GPU.
 
 ## Miscellaneous
 
-Once you have installed these dependencies, you will need to append some paths to LD_LIBRARY_PATH:
+Once you have installed these dependencies, you will need to append some paths to `LD_LIBRARY_PATH`:
 
 ```
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$OPENBLASDIR/lib
