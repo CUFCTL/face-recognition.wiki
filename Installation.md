@@ -1,5 +1,3 @@
-# Installation
-
 Once you have cloned the repo, you will need to set up dependencies. This project uses OpenBLAS and MAGMA (when building for GPU), both of which must be built from source.
 
 _Note_: when building with `make` it is often beneficial to do `make -j [num-jobs]` and set `[num-jobs]` to the number of processor cores on your system.
