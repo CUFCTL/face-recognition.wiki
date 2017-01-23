@@ -1,0 +1,50 @@
+# Installation
+
+Once you have cloned the repo, you will need to set up dependencies. This project uses OpenBLAS and MAGMA (when building for GPU), both of which must be built from source.
+
+_Note_: when building with `make` it is often beneficial to do `make -j [num-jobs]` and set `[num-jobs]` to the number of processor cores on your system.
+
+## OpenBLAS
+
+To install OpenBLAS:
+
+```
+cd face-rec
+
+cd ..
+wget http://github.com/xianyi/OpenBLAS/archive/v0.2.19.tar.gz -O OpenBLAS-0.2.19.tar.gz
+tar -xvf OpenBLAS-0.2.19.tar.gz
+
+cd OpenBLAS-0.2.19
+make -j [num-jobs]
+make install PREFIX=.
+```
+
+At this point you should be able to build and run `face-rec` for CPU.
+
+## MAGMA
+
+In order to build `face-rec` for GPU, your system should have a CUDA-enabled GPU, and you should have the CUDA toolkit installed. MAGMA sets the default location of CUDA toolkit to `/usr/local/cuda`, but it may be different on your system. You must also build OpenBLAS first.
+
+To install MAGMA:
+
+```
+cd face-rec
+
+cd ..
+wget http://icl.cs.utk.edu/projectsfiles/magma/downloads/magma-2.2.0.tar.gz
+tar -xvf magma-2.2.0.tar.gz
+
+cd magma-2.2.0
+cp make.inc-examples/make.inc.openblas make.inc
+
+# in make.inc, uncomment and set OPENBLASDIR and CUDADIR according to your configuration
+# for example:
+#   OPENBLASDIR ?= ../OpenBLAS-0.2.19
+#   CUDADIR ?= /usr/local/cuda
+
+make -j [num-jobs]
+make install PREFIX=.
+```
+
+At this point you should be able to build and run `face-rec` for GPU.
