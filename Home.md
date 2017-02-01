@@ -10,8 +10,3 @@ Resources, Links:
 - Pattern Recognition (PCA, LDA, ICA, classifiers)
 - Machine Learning, Deep Learning
 - CUDA, cuBLAS, MAGMA
-
-Usage:
-- `face-rec` executable
-- pre-processing scripts
-- validation/testing scripts
