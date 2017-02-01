@@ -3,8 +3,7 @@ Welcome to the face-recognition wiki! Use the links on the right to find informa
 Here are some pages that still need to be written:
 
 Instruction pages:
-- Palmetto Cluster (modules, PBS jobs)
-- (future) Singularity in Palmetto
+- Palmetto Cluster (modules, PBS jobs, Singularity)
 
 Resources, Links:
 - Linear Algebra
@@ -13,7 +12,6 @@ Resources, Links:
 - CUDA, cuBLAS, MAGMA
 
 Usage:
-- Datasets
 - `face-rec` executable
 - pre-processing scripts
 - validation/testing scripts
