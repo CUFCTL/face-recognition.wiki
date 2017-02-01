@@ -1,0 +1,33 @@
+This page describes the various ways to use the face recognition system. You can use the `./face-rec` executable directly, or you can use one of our scripts which can run automated tests on `./face-rec`. With either method, you can run the command without any arguments to view all of the options.
+
+The examples below use the ORL database, which is `orl_faces` in the project directory.
+
+## Usage
+
+To train and test the system with PCA:
+```
+./scripts/create-sets.sh -p orl_faces -e pgm -s 1
+./face-rec --train train_images --test test_images --pca --loglevel=2
+```
+
+## Testing
+
+To run an automated test with 3 random samples removed from each class and 10 iterations:
+```
+./scripts/cross-validate.sh -p orl_faces --c-only -t 3 -i 10 [--pca --lda --ica]
+```
+
+To run the same test on the MATLAB code:
+```
+./scripts/cross-validate.sh -p orl_faces --matlab-only -t 3 -i 10 [--pca --lda --ica]
+```
+
+## Profiling
+
+To generate profiling information with `gprof`:
+```
+./face-rec [options]
+gprof ./face-rec > [logfile]
+```
+
+The log file will have a table of functions and how much time they took up, as well as a call graph.
