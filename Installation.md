@@ -4,17 +4,19 @@ _Note_: when building with `make` it is often beneficial to do `make -j [num-job
 
 ## OpenBLAS
 
-To install OpenBLAS:
+OpenBLAS requires `gcc` and `gfortran`. To install OpenBLAS:
 
 ```
-cd face-rec
+sudo apt-get install gcc gfortran
 
+cd face-rec
 cd ..
 wget http://github.com/xianyi/OpenBLAS/archive/v0.2.19.tar.gz -O OpenBLAS-0.2.19.tar.gz
 tar -xvf OpenBLAS-0.2.19.tar.gz
 
 cd OpenBLAS-0.2.19
-make -j [num-jobs]
+cp lapack-netlib/make.inc.example lapack-netlib/make.inc
+make -j [num-jobs] NO_LAPACK=0
 make install PREFIX=.
 ```
 
@@ -52,6 +54,6 @@ At this point you should be able to build and run `face-rec` for GPU.
 Once you have installed these dependencies, you will need to append some paths to `LD_LIBRARY_PATH`:
 
 ```
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$OPENBLASDIR/lib
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MAGMADIR/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../OpenBLAS-0.2.19/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../magma-2.2.0/lib
 ```
