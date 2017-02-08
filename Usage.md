@@ -2,7 +2,7 @@ This page describes the various ways to use the face recognition system. You can
 
 The examples below use the ORL database, which is `orl_faces` in the project directory.
 
-## Usage
+## Basic Usage
 
 To train and test the system with PCA:
 ```
@@ -10,7 +10,7 @@ To train and test the system with PCA:
 ./face-rec --train train_images --test test_images --pca --loglevel=2
 ```
 
-## Testing
+## Repeated Testing
 
 To run an automated test with 3 random samples removed from each class and 10 iterations:
 ```
