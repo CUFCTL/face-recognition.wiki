@@ -23,7 +23,6 @@ Site: http://www.cl.cam.ac.uk/research/dtg/attarchive/facedatabase.html
 ```
 wget http://www.cl.cam.ac.uk/Research/DTG/attarchive/pub/data/att_faces.tar.Z
 tar -xvzf att_faces.tar.Z
-rm orl_faces/README
 ```
 
 ### Yale face database
