@@ -20,6 +20,11 @@ make -j [num-jobs] NO_LAPACK=0
 make install PREFIX=.
 ```
 
+You also need to append your OpenBLAS path to `LD_LIBRARY_PATH`:
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../OpenBLAS-0.2.19/lib
+```
+
 At this point you should be able to build and run `face-rec` for CPU.
 
 ## MAGMA
@@ -47,13 +52,20 @@ make -j [num-jobs]
 make install PREFIX=.
 ```
 
+You also need to append your MAGMA path to `LD_LIBRARY_PATH`:
+```
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../magma-2.2.0/lib
+```
+
 At this point you should be able to build and run `face-rec` for GPU.
 
-## Miscellaneous
+## OpenCV
 
-Once you have installed these dependencies, you will need to append some paths to `LD_LIBRARY_PATH`:
-
+If you want to use the `face-crop` tool, you will need OpenCV, which is a computer vision library which has interfaces in C++ and Python. The easiest way to install OpenCV is to install the Python package:
 ```
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../OpenBLAS-0.2.19/lib
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../magma-2.2.0/lib
+# with apt-get
+sudo apt-get install python-opencv
+
+# or with pip
+pip install opencv-python
 ```
