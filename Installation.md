@@ -1,8 +1,12 @@
-Once you have cloned the repo, you will need to set up dependencies. This project uses OpenBLAS and MAGMA (when building for GPU), both of which must be built from source.
+Once you have cloned the repo, you will need to set up dependencies. At minimum, you must install OpenBLAS in order to run the recognition system on a CPU.
 
 _Note_: when building with `make` it is often beneficial to do `make -j [num-jobs]` and set `[num-jobs]` to the number of processor cores on your system.
 
-## OpenBLAS
+## Ubuntu
+
+Ubuntu (or some other Linux distribution) is the easiest and most recommended OS to use for this project. If you don't have an Ubuntu distribution, you have three major options: (1) set up a dualboot, (2) set up a virtual box, or (3) use a remote Ubuntu machine (such as the Palmetto cluster) through SSH.
+
+### OpenBLAS
 
 OpenBLAS requires `gcc` and `gfortran`. To install OpenBLAS:
 
@@ -27,7 +31,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../OpenBLAS-0.2.19/lib
 
 At this point you should be able to build and run `face-rec` for CPU.
 
-## MAGMA
+### MAGMA
 
 In order to build `face-rec` for GPU, your system should have a CUDA-enabled GPU, and you should have the CUDA toolkit installed. MAGMA sets the default location of CUDA toolkit to `/usr/local/cuda`, but it may be different on your system. You must also build OpenBLAS first.
 
@@ -59,7 +63,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../magma-2.2.0/lib
 
 At this point you should be able to build and run `face-rec` for GPU.
 
-## OpenCV
+### OpenCV
 
 If you want to use the `face-crop` tool, you will need OpenCV, which is a computer vision library which has interfaces in C++ and Python. The easiest way to install OpenCV is to install the Python package:
 ```
@@ -69,3 +73,11 @@ sudo apt-get install python-opencv
 # or with pip
 pip install opencv-python
 ```
+
+## Windows
+
+TODO
+
+## OS X
+
+TODO
