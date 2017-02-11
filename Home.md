@@ -1,11 +1,13 @@
 Welcome to the face-recognition wiki! Use the links on the right to find information about the project.
 
-Here are some pages that still need to be written:
+New members should read these pages first:
+- [Git Basics](./Git-Basics)
+- [Installation](./Installation)
+- [Usage](./Usage)
+- [Experiments](./Experiments)
 
-Instruction pages:
+Some pages that still need to be written:
 - Palmetto Cluster (modules, PBS jobs, Singularity)
-
-Resources, Links:
 - Linear Algebra
 - Pattern Recognition (PCA, LDA, ICA, classifiers)
 - Machine Learning, Deep Learning
