@@ -80,7 +80,7 @@ Currently the best way to use the project in Windows is with [MSYS2](http://www.
 
 `pacman -S diffutils gcc gcc-fortran gdb git make man mingw-w64-x86_64-imagemagick python2 mingw64-w64-x86_64-python2-pip tar unzip`
 
-From here you should be able to install dependencies as described in the Ubuntu section. You should probably make a shortcut to `mingw64.exe` in your MSYS2 installation for easiest use.
+You should probably make a shortcut to `mingw64.exe` in your MSYS2 installation for easiest use. From here you should be able to install OpenBLAS as described in the Ubuntu section. MAGMA and OpenCV have not yet been confirmed.
 
 ## OS X
 
