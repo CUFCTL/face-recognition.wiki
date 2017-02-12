@@ -80,7 +80,7 @@ Currently the best way to use the project in Windows is with [MSYS2](http://www.
 
 `pacman -S diffutils gcc gcc-fortran gdb git make man mingw-w64-x86_64-imagemagick python2 tar unzip`
 
-From here you should be able to install dependencies as described in the Ubuntu section.
+From here you should be able to install dependencies as described in the Ubuntu section. You should probably make a shortcut to `mingw64.exe` in your MSYS2 installation for easiest use.
 
 ## OS X
 
