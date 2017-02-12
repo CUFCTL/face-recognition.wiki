@@ -28,5 +28,5 @@ TODO
 
 ```
 ./scripts/get_yale.sh
-./scripts/create-orl.py -p datasets/yalefaces/ -s [samples]
+./scripts/create-yale.py -p datasets/yalefaces/ -s [samples]
 ```
