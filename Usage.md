@@ -1,25 +1,32 @@
 This page describes the various ways to use the face recognition system. You can use the `./face-rec` executable directly, or you can use one of our scripts which can run automated tests on `./face-rec`. With either method, you can run the command without any arguments to view all of the options. Other tools and useful techniques are also described here.
 
-The examples below use the ORL database, which is `orl_faces` in the project directory.
+The examples below use the ORL database, which you can set up with `./scripts/get_orl.sh`. See [Image Datasets](../Image-Datasets) for more information.
 
 ## Basic Usage
 
 To train and test the system with PCA:
 ```
-./scripts/create-sets.sh -p orl_faces -e pgm -s 1
+./scripts/create-orl.py -p datasets/orl_faces -s 1
 ./face-rec --train train_images --test test_images --pca --loglevel=2
 ```
 
 ## Repeated Testing
 
-To run an automated test with 3 random samples removed from each class and 10 iterations:
+To run an automated test using PCA with 3 random samples removed from each class and 10 iterations:
 ```
-./scripts/cross-validate.sh -p orl_faces --c-only -t 3 -i 10 [--pca --lda --ica]
+./scripts/cross-validate.py -d orl --run-c -r 3 -i 10 --pca
 ```
 
 To run the same test on the MATLAB code:
 ```
-./scripts/cross-validate.sh -p orl_faces --matlab-only -t 3 -i 10 [--pca --lda --ica]
+./scripts/cross-validate.py -d orl --run-matlab -r 3 -i 10 --pca
+```
+
+You can run the C code and MATLAB code at the same time by specifying both options, which is a good way to compare the two implementations with the same inputs.
+
+You can also supply arguments for the C code with this script, but you must first add a `--` like so:
+```
+./scripts/cross-validate.py -d orl --run-c -r 3 -i 10 --pca -- --pca_n1=20
 ```
 
 ## Face Cropping
