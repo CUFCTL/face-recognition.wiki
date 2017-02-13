@@ -1,6 +1,6 @@
 This page describes the various ways to use the face recognition system. You can use the `./face-rec` executable directly, or you can use one of our scripts which can run automated tests on `./face-rec`. With either method, you can run the command without any arguments to view all of the options. Other tools and useful techniques are also described here.
 
-The examples below use the ORL database, which you can set up with `./scripts/get_orl.sh`. See [Image Datasets](../Image-Datasets) for more information.
+The examples below use the ORL database, which you can set up with `./scripts/get_orl.sh`. See [Image Datasets](./Image-Datasets) for more information.
 
 ## Basic Usage
 
