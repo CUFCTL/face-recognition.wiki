@@ -8,11 +8,52 @@ ssh <username>@user.palmetto.clemson.edu
 
 ## Modules
 
-TODO
+Since you can't install packages on Palmetto through `apt-get`, software packages are provided as modules. Below are some simple commands to get you started:
+
+- `module avail`: list all available modules
+- `module list`: list the modules that you have installed
+- `module add [name]/[version]`: add a module to your environment
+- `module rm [name]`: remove a module from your environment
+- `module purge`: remove all modules from your environment
+
+These commands are typically very fast because they only update a few environment variables; the software packages themselves are already installed.
+
+Below are a few module commands that are useful to have in your `.bashrc`. This script is in your home directory, and it is run when you login, so this kind of setup allows you to have a few basic modules installed by default.
+```
+# User specific aliases and functions
+module purge
+module add gcc/4.8.1
+module add cuda-toolkit/7.5.18
+module add git
+```
 
 ## Jobs
 
-TODO
+When you log into Palmetto, you will be on the "login node", which should be used only for simple tasks such as moving files around. For more compute-intensive tasks such as building software (e.g. running `make`) and running the face recognition system, you need to first login to a compute node, which can be done by submitting jobs. IF you try to run something on the login node that takes too long, it will be terminated.
+
+### Interactive jobs
+
+The easiest way to login to a compute node is to run `qsub -I`. When the node is ready, your shell prompt will change to something like `nodeXXXX` and you will be able to run whatever you want. This command is equivalent to the following:
+```
+qsub -I -l select=1:ncpus=1:ngpus=0:mem=1gb;walltime=0:30:00
+```
+
+So you can adjust this syntax to request the resources that you need. Below is a good alias to add to your `.bashrc` for logging into a node with a GPU:
+```
+alias k40='qsub -I -l select=1:ncpus=8:ngpus=1:mem=16gb:gpu_model=k40;walltime=02:00:00'
+```
+
+### Batch jobs
+
+You can also run `qsub example.pbs`, where `example.pbs` is a shell script with a few PBS directives at the top to specify the resources, like so:
+```
+#PBS -N example
+#PBS -l select=1:ncpus=1:mem=2gb,walltime=00:10:00
+
+# script commands ...
+```
+
+More information can be found in the Palmetto documentation.
 
 ## Singularity
 
