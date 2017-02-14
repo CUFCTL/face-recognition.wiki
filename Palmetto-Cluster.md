@@ -6,6 +6,8 @@ Once you have an account, you can access Palmetto through SSH with your Clemson 
 ssh <username>@user.palmetto.clemson.edu
 ```
 
+__NOTE__: The login node is not intended for compute-heavy tasks! Please read the __Jobs__ section to learn how to login to compute nodes.
+
 ## Modules
 
 Since you can't install packages on Palmetto through `apt-get`, software packages are provided as modules. Below are some simple commands to get you started:
