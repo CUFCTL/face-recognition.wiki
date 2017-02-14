@@ -24,9 +24,13 @@ TODO
 ./scripts/create-orl.py -p datasets/orl_faces/ -s [samples]
 ```
 
-### Yale face database
+### Yale Face Database
 
 ```
 ./scripts/get_yale.sh
 ./scripts/create-yale.py -p datasets/yalefaces/ -s [samples]
 ```
+
+### Yale Face Database B
+
+TODO
