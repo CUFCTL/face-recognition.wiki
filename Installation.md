@@ -87,4 +87,4 @@ You should probably make a shortcut to `mingw64.exe` in your MSYS2 installation 
 
 ## OS X
 
-TODO
+(Experimental)
