@@ -4,16 +4,19 @@ _Note_: when building with `make` it is often beneficial to do `make -j [num-job
 
 ## Ubuntu
 
-Ubuntu (or some other Linux distribution) is the easiest and most recommended OS to use for this project. If you don't have an Ubuntu distribution, you have three major options: (1) set up a dualboot, (2) set up a virtual box, or (3) use a remote Ubuntu machine (such as the Palmetto cluster) through SSH.
+Ubuntu (or some other Linux distribution) is the easiest and most recommended OS to use for this project. If you don't have an Ubuntu installation, you have three major options: (1) set up a dual-boot, (2) set up a virtual box, or (3) use a remote Linux machine (such as the Palmetto cluster) through SSH.
 
-### OpenBLAS
+On Ubuntu, you can install several dependencies through `apt-get`:
+```
+sudo apt-get install gcc gfortran git
+```
 
-OpenBLAS requires `gcc` and `gfortran`. To install OpenBLAS:
+#### OpenBLAS
+
+To install OpenBLAS:
 
 ```
-sudo apt-get install gcc gfortran
-
-cd face-rec
+cd face-recognition
 cd ..
 wget http://github.com/xianyi/OpenBLAS/archive/v0.2.19.tar.gz -O OpenBLAS-0.2.19.tar.gz
 tar -xvf OpenBLAS-0.2.19.tar.gz
@@ -31,15 +34,14 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../OpenBLAS-0.2.19/lib
 
 At this point you should be able to build and run `face-rec` for CPU.
 
-### MAGMA
+#### MAGMA
 
 In order to build `face-rec` for GPU, your system should have a CUDA-enabled GPU, and you should have the CUDA toolkit installed. MAGMA sets the default location of CUDA toolkit to `/usr/local/cuda`, but it may be different on your system. You must also build OpenBLAS first.
 
 To install MAGMA:
 
 ```
-cd face-rec
-
+cd face-recognition
 cd ..
 wget http://icl.cs.utk.edu/projectsfiles/magma/downloads/magma-2.2.0.tar.gz
 tar -xvf magma-2.2.0.tar.gz
@@ -47,10 +49,9 @@ tar -xvf magma-2.2.0.tar.gz
 cd magma-2.2.0
 cp make.inc-examples/make.inc.openblas make.inc
 
-# in make.inc, uncomment and set OPENBLASDIR and CUDADIR according to your configuration
-# for example:
-#   OPENBLASDIR ?= ../OpenBLAS-0.2.19
-#   CUDADIR ?= /usr/local/cuda
+# set OPENBLASDIR and CUDADIR according to your configuration
+export OPENBLASDIR=../OpenBLAS-0.2.19
+export CUDADIR=/usr/local/cuda
 
 make -j [num-jobs]
 make install PREFIX=.
@@ -63,7 +64,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:../magma-2.2.0/lib
 
 At this point you should be able to build and run `face-rec` for GPU.
 
-### OpenCV
+#### OpenCV
 
 If you want to use the `face-crop` tool, you will need OpenCV, which is a computer vision library which has interfaces in C++ and Python. The easiest way to install OpenCV is to install the Python package:
 ```
