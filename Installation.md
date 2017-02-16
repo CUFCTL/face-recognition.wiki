@@ -76,7 +76,9 @@ pip install opencv-python
 
 ## Windows
 
-Currently the best way to use the project in Windows is with [MSYS2](http://www.msys2.org/), which provides a minimal Unix-like environment. Follow the instructions on this page to install MSYS2 and set up the package manager. After that you can use `pacman` to install all of the necessary command-line tools (and a few useful ones to boot):
+If you have Windows 10, you can run an [Ubuntu environment](https://msdn.microsoft.com/en-us/commandline/wsl/about) and install the project in the same way as in a normal Ubuntu installation. This feature is still in beta so it is not guaranteed to work.
+
+Otherwise, the best way to use the project in Windows is with [MSYS2](http://www.msys2.org/), which provides a minimal Unix-like environment. Follow the instructions on this page to install MSYS2 and set up the package manager. After that you can use `pacman` to install all of the necessary command-line tools (and a few useful ones to boot):
 
 `pacman -S diffutils gcc gcc-fortran gdb git make man mingw-w64-x86_64-imagemagick python2 mingw64-w64-x86_64-python2-pip tar unzip`
 
