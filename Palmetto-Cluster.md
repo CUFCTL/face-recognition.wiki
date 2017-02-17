@@ -27,6 +27,7 @@ module purge
 module add gcc/4.8.1
 module add cuda-toolkit/7.5.18
 module add git
+module add python/2.7.6
 ```
 
 ## Jobs
