@@ -9,26 +9,31 @@ The face recognition system supports [PGM and PPM images](https://en.wikipedia.o
 ./scripts/convert-images.sh [src-folder] [dst-folder] jpeg ppm
 ```
 
+Also note that when using `./scripts/create-sets.py`, you don't have to specify the training samples and test samples; you can just specify one and the script will infer the other!
+
 ### FERET database
 
 TODO
 
 ### MNIST database
 
-TODO
+```
+./scripts/get_mnist.py
+./scripts/create-sets.py -d mnist -t [train-samples] -r [test-samples]
+```
 
 ### ORL database
 
 ```
 ./scripts/get_orl.sh
-./scripts/create-orl.py -p datasets/orl_faces/ -s [samples]
+./scripts/create-sets.py -d orl -t [train-samples] -r [test-samples]
 ```
 
 ### Yale Face Database
 
 ```
 ./scripts/get_yale.sh
-./scripts/create-yale.py -p datasets/yalefaces/ -s [samples]
+./scripts/create-sets.py -d yale -t [train-samples] -r [test-samples]
 ```
 
 ### Yale Face Database B
