@@ -89,11 +89,13 @@ You should probably make a shortcut to `mingw64.exe` in your MSYS2 installation 
 
 (Experimental)
 
+#### Homebrew
 Install Homebrew
 Open a terminal and run the following script:
 ```
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
+#### OpenBLAS
 Install OpenBLAS
 (This will take approx. 1 - 1.5 hours)
 ```
