@@ -6,29 +6,7 @@ Once you have an account, you can access Palmetto through SSH with your Clemson 
 ssh <username>@user.palmetto.clemson.edu
 ```
 
-__NOTE__: The login node is not intended for compute-heavy tasks! Please read the __Jobs__ section to learn how to login to compute nodes.
-
-## Modules
-
-Since you can't install packages on Palmetto through `apt-get`, software packages are provided as modules. Below are some simple commands to get you started:
-
-- `module avail`: list all available modules
-- `module list`: list the modules that you have installed
-- `module add [name]/[version]`: add a module to your environment
-- `module rm [name]`: remove a module from your environment
-- `module purge`: remove all modules from your environment
-
-These commands are typically very fast because they only update a few environment variables; the software packages themselves are already installed.
-
-Below are a few module commands that are useful to have in your `.bashrc`. This script is in your home directory, and it is run when you login, so this kind of setup allows you to have a few basic modules installed by default.
-```
-# User specific aliases and functions
-module purge
-module add gcc/4.8.1
-module add cuda-toolkit/7.5.18
-module add git
-module add python/2.7.6
-```
+__NOTE__: The login node is not intended for compute-heavy tasks! Please read the __Jobs__ section to learn how to login to compute nodes. Also, your home directory should not be used for jobs. Please read the __Data Storage__ section to learn how to use the scratch directories.
 
 ## Jobs
 
@@ -57,6 +35,34 @@ You can also run `qsub example.pbs`, where `example.pbs` is a shell script with 
 ```
 
 More information can be found in the Palmetto documentation.
+
+## Data Storage
+
+When you are logged in, your default directory is your home directory `/home/[username]`. You can use this directory for long-term storage; however, you should not run jobs (or other tasks that perform I/O) in your home directory. Instead, use the scratch directories located at `/scratch2/[username]` and `/scratch3/[username]`. There is also a `/scratch1` but it is a parallel filesystem, which we do not need for our purposes.
+
+The downside of the scratch directories is that they will not keep your data permanently; however, as long as you work on your data at least once every 30 days, you will not lose it. You can also backup your data in your home directory from time to time.
+
+## Modules
+
+Since you can't install packages on Palmetto through `apt-get`, software packages are provided as modules. Below are some simple commands to get you started:
+
+- `module avail`: list all available modules
+- `module list`: list the modules that you have installed
+- `module add [name]/[version]`: add a module to your environment
+- `module rm [name]`: remove a module from your environment
+- `module purge`: remove all modules from your environment
+
+These commands are typically very fast because they only update a few environment variables; the software packages themselves are already installed.
+
+Below are a few module commands that are useful to have in your `.bashrc`. This script is in your home directory, and it is run when you login, so this kind of setup allows you to have a few basic modules installed by default.
+```
+# User specific aliases and functions
+module purge
+module add gcc/4.8.1
+module add cuda-toolkit/7.5.18
+module add git
+module add python/2.7.6
+```
 
 ## Singularity
 
