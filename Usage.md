@@ -6,7 +6,7 @@ The examples below use the ORL database, which you can set up with `./scripts/ge
 
 To train and test the system with PCA:
 ```
-./scripts/create-orl.py -p datasets/orl_faces -s 1
+./scripts/create-sets.py -d orl -s 1
 ./face-rec --train train_images --test test_images --pca --loglevel=2
 ```
 
