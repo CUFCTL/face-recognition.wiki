@@ -88,3 +88,9 @@ You should probably make a shortcut to `mingw64.exe` in your MSYS2 installation 
 ## OS X
 
 (Experimental)
+
+Install Homebrew
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+Install OpenBLAS
+brew install homebrew/science/openblas
