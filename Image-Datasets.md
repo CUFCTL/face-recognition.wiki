@@ -17,6 +17,8 @@ TODO
 
 ### MNIST database
 
+_Note: MNIST contains a very large number of images (70,000), although the images are very small (28 x 28). You may have to limit the training set to no more than a few thousand images to prevent the system from using too much memory during training time._
+
 ```
 ./scripts/get_mnist.py
 ./scripts/create-sets.py -d mnist -t [train-samples] -r [test-samples]
