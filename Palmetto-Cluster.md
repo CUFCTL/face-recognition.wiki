@@ -42,6 +42,12 @@ When you are logged in, your default directory is your home directory `/home/[us
 
 The downside of the scratch directories is that they will not keep your data permanently; however, as long as you work on your data at least once every 30 days, you will not lose it. You can also backup your data in your home directory from time to time.
 
+Below are a few aliases that are useful to have in your `.bashrc`. This script is in your home directory, and it is run when you login, so this kind of setup gives you a few shortcuts when working with the scratch directories.
+```
+alias scratch2='cd /scratch2/[username]/'
+alias scratch3='cd /scratch3/[username]/'
+```
+
 ## Modules
 
 Since you can't install packages on Palmetto through `apt-get`, software packages are provided as modules. Below are some simple commands to get you started:
@@ -56,7 +62,6 @@ These commands are typically very fast because they only update a few environmen
 
 Below are a few module commands that are useful to have in your `.bashrc`. This script is in your home directory, and it is run when you login, so this kind of setup allows you to have a few basic modules installed by default.
 ```
-# User specific aliases and functions
 module purge
 module add gcc/4.8.1
 module add cuda-toolkit/7.5.18
