@@ -39,6 +39,20 @@ Below is an example table for showing the performance and accuracy of ICA across
 | ORL   |           |         |              |
 | Yale  |           |         |              |
 
+## Training/Test Set Sizes
+
+Related to testing several datasets is testing several different partitions of a dataset. The partition of a dataset refers to how the dataset is "partitioned" into a training set and a test set. For example, a 90/10 partition means that 90% of the images are in the training set and 10% of the images are in the test set.
+
+Below is an example table for showing the accuracy of LDA across several partitions of the ORL dataset. Note that with this example, the algorithm (LDA), dataset (ORL), and hyperparameters are fixed, so they should be specified along with the results.
+
+| Partition | Accuracy (%) |
+|-----------|--------------|
+| 90/10     |              |
+| 80/20     |              |
+| 70/30     |              |
+| 60/40     |              |
+| 50/50     |              |
+
 ## Architectures
 
 The face recognition system will support both CPUs and GPUs, so we should compare the performance of the two for PCA, LDA, and ICA.
