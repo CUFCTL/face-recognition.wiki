@@ -31,7 +31,14 @@ You can also run `qsub example.pbs`, where `example.pbs` is a shell script with 
 #PBS -N example
 #PBS -l select=1:ncpus=1:mem=2gb,walltime=00:10:00
 
-# script commands ...
+pwd
+env
+module list
+```
+
+You can use `qstat` to view the status of your jobs, like so:
+```
+qstat -xu $USER
 ```
 
 More information can be found in the Palmetto documentation.
