@@ -4,10 +4,6 @@ This page describes each of the hyperparameters of the recognition system. More 
 
 number of columns in W_pca to use
 
-`pca_dist`
-
-distance function to use
-
 `lda_n1`
 
 number of columns in W_pca to use
@@ -16,11 +12,11 @@ number of columns in W_pca to use
 
 number of columns in W_fld to use
 
-`lda_dist`
+`ica_n1`
 
-distance function to use
+number of principal components to compute
 
-`ica_num_ic`
+`ica_n2`
 
 number of independent components to estimate
 
@@ -32,10 +28,10 @@ maximum iterations
 
 convergence threshold for w
 
-`ica_dist`
-
-distance function to use
-
 `knn_k`
 
 number of nearest neighbors to use
+
+`knn_dist`
+
+distance function to use
