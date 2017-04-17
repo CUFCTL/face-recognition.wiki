@@ -9,35 +9,25 @@ The face recognition system supports [PGM and PPM images](https://en.wikipedia.o
 ./scripts/convert-images.sh [src-folder] [dst-folder] jpeg ppm
 ```
 
-Also note that when using `./scripts/create-sets.py`, you don't have to specify the training samples and test samples; you can just specify one and the script will infer the other!
+### FERET
 
-### FERET database
+_Note: the FERET dataset cannot be downloaded directly from the Internet. We have the archive saved in our lab, so if you want to work with FERET, you can retrieve the archive that way._
 
-TODO
+```
+./scripts/get_feret.py
+./scripts/create-sets.py -d feret -t [train-percentage] -r [test-percentage]
+```
 
-### MNIST database
-
-_Note: MNIST contains a very large number of images (70,000), although the images are very small (28 x 28). You may have to limit the training set to no more than a few thousand images to prevent the system from using too much memory during training time._
+### MNIST
 
 ```
 ./scripts/get_mnist.py
-./scripts/create-sets.py -d mnist -t [train-samples] -r [test-samples]
+./scripts/create-sets.py -d mnist -t [train-percentage] -r [test-percentage]
 ```
 
-### ORL database
+### ORL
 
 ```
 ./scripts/get_orl.sh
-./scripts/create-sets.py -d orl -t [train-samples] -r [test-samples]
+./scripts/create-sets.py -d orl -t [train-percentage] -r [test-percentage]
 ```
-
-### Yale Face Database
-
-```
-./scripts/get_yale.sh
-./scripts/create-sets.py -d yale -t [train-samples] -r [test-samples]
-```
-
-### Yale Face Database B
-
-TODO
