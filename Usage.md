@@ -6,7 +6,7 @@ The examples below use the ORL database, which you can set up with `./scripts/ge
 
 To train and test the system with PCA:
 ```
-./scripts/create-sets.py -d orl -s 1
+./scripts/create-sets.py -d orl -t 90 -r 10
 ./face-rec --train train_images --test test_images --pca --loglevel=2
 ```
 
@@ -14,19 +14,19 @@ To train and test the system with PCA:
 
 To run an automated test using PCA with 3 random samples removed from each class and 10 iterations:
 ```
-./scripts/cross-validate.py -d orl --run-c -r 3 -i 10 --pca
+./scripts/cross-validate.py --run-c -d orl -t 70 -r 30 -i 10 --pca
 ```
 
 To run the same test on the MATLAB code:
 ```
-./scripts/cross-validate.py -d orl --run-matlab -r 3 -i 10 --pca
+./scripts/cross-validate.py --run-matlab -d orl -t 70 -r 30 -i 10 --pca
 ```
 
 You can run the C code and MATLAB code at the same time by specifying both options, which is a good way to compare the two implementations with the same inputs.
 
 You can also supply arguments for the C code with this script, but you must first add a `--` like so:
 ```
-./scripts/cross-validate.py -d orl --run-c -r 3 -i 10 --pca -- --pca_n1=20
+./scripts/cross-validate.py --run-c -d orl -t 70 -r 30 -i 10 --pca -- --pca_n1=20
 ```
 
 ## Face Cropping
