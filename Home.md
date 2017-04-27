@@ -8,6 +8,4 @@ New members should read these pages first:
 
 Some pages that still need to be written:
 - Linear Algebra
-- Pattern Recognition (PCA, LDA, ICA, classifiers)
-- Machine Learning, Deep Learning
 - CUDA, cuBLAS, MAGMA
