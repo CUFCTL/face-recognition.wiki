@@ -115,4 +115,18 @@ kNN: (X, y, x_test, k, dist) -> y_pred
 
 ### Bayes
 
-TODO
+```
+X: matrix of training vectors in columns (n-by-n)
+y: labels of training vectors (n-by-1)
+x_test: test vector(n-by-1)
+
+bayes: (X, y, x_test) -> y_pred
+    X_c_i = columns of X in class i
+    U_i = mean of X columns in class i
+    S_i = (X_c_i - U_i) * (X_c_i - U_i)'
+
+    p_i = -1/2 * (x - U_i)' * S_i^-1 * (x - U_i)
+    k = argmax(p)
+
+    y_pred = y_k
+```
