@@ -14,7 +14,7 @@ Below is an example table for comparing PCA, LDA, and ICA. Note that in this exa
 
 ## Hyperparameters
 
-Each algorithm (PCA, LDA, ICA, kNN) has hyperparameters associated with it. Some notable parameters include `pca_n1`, `lda_n1` and `lda_n2`, `ica_n1`, `ica_n2`, and `knn_k`. These parameters and others typically have trade-offs associated with them, so for each hyperparameter we should test the system across a range of values and compare metrics such as training time, recognition time, and accuracy.
+Each algorithm (PCA, LDA, ICA, kNN) has hyperparameters associated with it. Some notable parameters include `pca_n1`, `lda_n1` and `lda_n2`, `ica_n1` and `ica_n2`, and `knn_k`. These parameters and others typically have trade-offs associated with them, so for each hyperparameter we should test the system across a range of values and compare metrics such as training time, recognition time, and accuracy.
 
 Below is an example table for tuning `pca_n1`. Note that in this example, the dataset and the other hyperparameters are fixed, so they should be specified along with the results.
 
