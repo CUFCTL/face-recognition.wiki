@@ -6,27 +6,29 @@ The examples below use the ORL database, which you can set up with `./scripts/ge
 
 To train and test the system with PCA:
 ```
-./scripts/create-sets.py -d orl -t 90 -r 10
+./scripts/create-sets.py -d orl -t 70 -r 30
 ./face-rec --train train_images --test test_images --pca --loglevel=2
+```
+
+To run the MATLAB code with PCA:
+```
+./scripts/create-sets.py -d orl -t 70 -r 30
+matlab -nojvm -nodisplay -nosplash
+> cd MATLAB
+> face_rec('../train_images', '../test_images', true, false, false, true)
+> quit
 ```
 
 ## Repeated Testing
 
-To run an automated test using PCA with 3 random samples removed from each class and 10 iterations:
+To run an automated test using PCA with 3 random samples removed from each class and 5 iterations:
 ```
-./scripts/cross-validate.py --run-c -d orl -t 70 -r 30 -i 10 --pca
-```
-
-To run the same test on the MATLAB code:
-```
-./scripts/cross-validate.py --run-matlab -d orl -t 70 -r 30 -i 10 --pca
+./scripts/cross-validate.py -d orl -t 70 -r 30 -i 5 --pca
 ```
 
-You can run the C code and MATLAB code at the same time by specifying both options, which is a good way to compare the two implementations with the same inputs.
-
-You can also supply arguments for the C code with this script, but you must first add a `--` like so:
+You can also supply arguments for `./face-rec` with this script, but you must first add a `--` like so:
 ```
-./scripts/cross-validate.py --run-c -d orl -t 70 -r 30 -i 10 --pca -- --pca_n1=20
+./scripts/cross-validate.py --run-c -d orl -t 70 -r 30 -i 5 --pca -- --pca_n1=20
 ```
 
 ## Face Cropping
@@ -45,6 +47,7 @@ The cropped images are saved in a new directory called `[input-image]_cropped`.
 
 To generate profiling information with `gprof`:
 ```
+make DEBUG=1
 ./face-rec [options]
 gprof ./face-rec > [logfile]
 ```
