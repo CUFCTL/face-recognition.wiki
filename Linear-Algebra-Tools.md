@@ -24,8 +24,14 @@ http://netlib.org/lapack/single/ssyev.f
 
 ### cuBLAS
 
-TODO
+cuBLAS is a GPU implementation of BLAS developed by NVIDIA. Documentation can be found here:
+
+http://docs.nvidia.com/cuda/cublas/
 
 ### MAGMA
 
-TODO
+MAGMA is a GPU implementation of LAPACK developed by ICL at the University of Kentucky. Documentation can be found here:
+
+http://icl.cs.utk.edu/projectsfiles/magma/doxygen/
+
+MAGMA also provides a wrapper for cuBLAS functions, so our matrix library uses only the MAGMA API.
