@@ -19,16 +19,16 @@ matlab -nojvm -nodisplay -nosplash
 > quit
 ```
 
-## Repeated Testing
+## Repeated Random Validation
 
-To run an automated test using PCA with 3 random samples removed from each class and 5 iterations:
+To run an automated test using PCA with a 70/30 dataset partition and 5 iterations:
 ```
-./scripts/cross-validate.py -d orl -t 70 -r 30 -i 5 --pca
+./scripts/cross-validate.py -d orl -t 70 -r 30 -i 5 -- --pca
 ```
 
-You can also supply arguments for `./face-rec` with this script, but you must first add a `--` like so:
+Notice that arguments for `./face-rec` must be placed after a `--`. You can supply any valid arguments for `./face-rec in this way:
 ```
-./scripts/cross-validate.py --run-c -d orl -t 70 -r 30 -i 5 --pca -- --pca_n1=20
+./scripts/cross-validate.py -d orl -t 70 -r 30 -i 5 -- --pca --pca_n1=20 --loglevel=2
 ```
 
 ## Face Cropping
