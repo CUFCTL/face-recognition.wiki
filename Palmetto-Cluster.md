@@ -75,7 +75,3 @@ module add cuda-toolkit/7.5.18
 module add git
 module add python/2.7.6
 ```
-
-## Singularity
-
-TODO
