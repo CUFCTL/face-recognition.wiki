@@ -4,7 +4,7 @@ The examples below use the ORL database, which you can set up with `./scripts/ge
 
 ## Basic Usage
 
-To train and test the system with PCA:
+To train and test the system with PCA and a 70/30 dataset partition:
 ```
 ./scripts/create-sets.py -d orl -t 70 -r 30
 ./face-rec --train train_images --test test_images --pca --loglevel=2
@@ -21,7 +21,7 @@ matlab -nojvm -nodisplay -nosplash
 
 ## Repeated Random Validation
 
-To run an automated test using PCA with a 70/30 dataset partition and 5 iterations:
+To train and test the system 5 items with PCA and 70/30 dataset partitions:
 ```
 ./scripts/cross-validate.py -d orl -t 70 -r 30 -i 5 -- --pca
 ```
