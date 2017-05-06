@@ -43,7 +43,9 @@ python crop.py [input-image]
 
 The cropped images are saved in a new directory called `[input-image]_cropped`.
 
-## Profiling
+## Debugging Tools
+
+### Profiling
 
 To generate profiling information with `gprof`:
 ```
@@ -53,3 +55,10 @@ gprof ./face-rec > [logfile]
 ```
 
 The log file will have a table of functions and how much time they took up, as well as a call graph.
+
+### GPU Monitoring
+
+To view GPU metrics (power, memory, processes, etc.) in real-time:
+```
+nvidia-smi
+```
