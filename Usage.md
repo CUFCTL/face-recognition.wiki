@@ -60,5 +60,5 @@ The log file will have a table of functions and how much time they took up, as w
 
 To view GPU metrics (power, memory, processes, etc.) in real-time:
 ```
-nvidia-smi
+watch nvidia-smi
 ```
