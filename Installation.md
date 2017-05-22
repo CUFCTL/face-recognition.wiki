@@ -11,6 +11,10 @@ On Ubuntu, you can install several dependencies through `apt-get`:
 sudo apt-get install gcc gfortran git
 ```
 
+#### CUDA
+
+The CUDA Toolkit can be downloaded [here](https://developer.nvidia.com/cuda-downloads).
+
 #### OpenBLAS
 
 To install OpenBLAS:
