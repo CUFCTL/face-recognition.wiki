@@ -20,11 +20,11 @@ number of principal components to compute
 
 number of independent components to estimate
 
-`ica_max_iterations`
+`ica_max_iter`
 
 maximum iterations
 
-`ica_epsilon`
+`ica_eps`
 
 convergence threshold for w
 
