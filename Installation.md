@@ -17,7 +17,7 @@ The CUDA Toolkit can be downloaded [here](https://developer.nvidia.com/cuda-down
 
 #### libmlearn
 
-libmlearn is a machine learning library that was spawned from this project. Clone this repo and follow the instructions in the README to build the library. Once you've built the library, add these commands to your `.bashrc` so that `face-rec` can find the library:
+[libmlearn](https://github.com/CUFCTL/libmlearn) is a machine learning library that was spawned from this project. Clone this repo and follow the instructions in the README to build the library. Once you've built the library, add these commands to your `.bashrc` so that `face-rec` can find the library:
 
 ```
 export MLEARNDIR=$HOME/software/libmlearn
