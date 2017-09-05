@@ -22,6 +22,9 @@ libmlearn is a machine learning library that was spawned from this project. Clon
 ```
 export MLEARNDIR=$HOME/software/libmlearn
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MLEARNDIR
+
+export OPENBLASDIR=$HOME/software/OpenBLAS-0.2.19
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$OPENBLASDIR
 ```
 
 At this point you should be able to build and run `face-rec` for CPU or GPU.
