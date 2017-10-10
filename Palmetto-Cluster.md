@@ -70,8 +70,9 @@ These commands are typically very fast because they only update a few environmen
 Below are a few module commands that are useful to have in your `.bashrc`. This script is in your home directory, and it is run when you login, so this kind of setup allows you to have a few basic modules installed by default.
 ```
 module purge
-module add gcc/4.8.1
+module add cmake
 module add cuda-toolkit/7.5.18
+module add gcc/4.8.1
 module add git
 module add python/2.7.6
 ```
