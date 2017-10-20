@@ -8,7 +8,12 @@ Ubuntu (or some other Linux distribution) is the easiest and most recommended OS
 
 On Ubuntu, you can install several dependencies through `apt-get`:
 ```
-sudo apt-get install gcc gfortran git
+sudo apt-get install cmake gcc gfortran git
+```
+
+On Palmetto, these dependencies are available as modules:
+```
+module add cmake/3.6.1 cuda-toolkit/8.0.44 gcc/4.8.1 git
 ```
 
 #### CUDA
