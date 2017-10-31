@@ -7,7 +7,7 @@ The examples below use the ORL database, which you can set up with `./scripts/ge
 To train and test the system with PCA and a 70/30 dataset partition:
 ```
 ./scripts/create-sets.py -d orl -t 70 -r 30
-./face-rec --train train_images --test test_images --pca --loglevel=2
+./face-rec --train train_data --test test_data --pca --loglevel=2
 ```
 
 To run the MATLAB code with PCA:
@@ -15,7 +15,7 @@ To run the MATLAB code with PCA:
 ./scripts/create-sets.py -d orl -t 70 -r 30
 matlab -nojvm -nodisplay -nosplash
 > cd MATLAB
-> face_rec('../train_images', '../test_images', true, false, false, true)
+> face_rec('../train_data', '../test_data', true, false, false, true)
 > quit
 ```
 
