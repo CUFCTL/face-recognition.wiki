@@ -31,17 +31,15 @@ Notice that arguments for `./face-rec` must be placed after a `--`. You can supp
 ./scripts/cross-validate.py -d orl -t 70 -r 30 -i 5 -- --pca --pca_n1=20 --loglevel=2
 ```
 
-## Face Cropping
+## Real-time Face Recognition
 
-The `face-crop` tool takes an image, detects each face in the image, and saves each face as a cropped image. This tool can be used to significantly expedite the process of creating images that are acceptable to run through the face recognition system. Cropping images in this manner should reduce the amount of noise around the face and increase the accuracy of recognition.
+The `face-detect` tool takes an image, detects and classifies each face in the image, and displays the image with bounding boxes and labels for each face. This tool runs in real-time on a video stream from a camera.
 
-To run `face-crop` on an image:
+You should build `face-rec` and create a training set beforehand. To run `face-detect`:
 ```
-cd scripts/face-crop/
-python crop.py [input-image]
+cd scripts/face-detect/
+python stream.py
 ```
-
-The cropped images are saved in a new directory called `[input-image]_cropped`.
 
 ## Debugging Tools
 
