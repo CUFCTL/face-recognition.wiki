@@ -22,15 +22,7 @@ The CUDA Toolkit can be downloaded [here](https://developer.nvidia.com/cuda-down
 
 #### libmlearn
 
-[libmlearn](https://github.com/CUFCTL/libmlearn) is a machine learning library that was spawned from this project. Clone this repo and follow the instructions in the README to build the library. Once you've built the library, add these commands to your `.bashrc` so that `face-rec` can find the library:
-
-```
-export MLEARNDIR=$HOME/software/libmlearn
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MLEARNDIR
-
-export OPENBLASDIR=$HOME/software/OpenBLAS-0.2.19
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$OPENBLASDIR
-```
+[libmlearn](https://github.com/CUFCTL/libmlearn) is a machine learning library that was spawned from this project. Clone this repo and follow the instructions in the README to build the library.
 
 At this point you should be able to build and run `face-rec` for CPU or GPU.
 
@@ -42,7 +34,8 @@ If you want to use the `face-crop` tool, you will need OpenCV, which is a comput
 sudo apt-get install python-opencv
 
 # or with pip
-pip install opencv-python
+sudo apt-get install python-pip
+pip install --user opencv-python
 ```
 
 ## Windows
