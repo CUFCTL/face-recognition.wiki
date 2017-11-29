@@ -8,12 +8,12 @@ Ubuntu (or some other Linux distribution) is the easiest and most recommended OS
 
 On Ubuntu, you can install several dependencies through `apt-get`:
 ```
-sudo apt-get install cmake gcc gfortran git
+sudo apt-get install cmake gcc gfortran git libopencv-dev
 ```
 
 On Palmetto, these dependencies are available as modules:
 ```
-module add cmake/3.6.1 cuda-toolkit/8.0.44 gcc/4.8.1 git
+module add cmake/3.6.1 cuda-toolkit/8.0.44 gcc/4.8.1 git opencv/2.4.9
 ```
 
 #### CUDA
@@ -24,18 +24,13 @@ The CUDA Toolkit can be downloaded [here](https://developer.nvidia.com/cuda-down
 
 [libmlearn](https://github.com/CUFCTL/libmlearn) is a machine learning library that was spawned from this project. Clone this repo and follow the instructions in the README to build the library.
 
-At this point you should be able to build and run `face-rec` for CPU or GPU.
+At this point you should be able to build and run `face-rec` for CPU and GPU.
 
-#### OpenCV
+#### OpenCV for Python
 
-If you want to use the `face-crop` tool, you will need OpenCV, which is a computer vision library which has interfaces in C++ and Python. The easiest way to install OpenCV is to install the Python package:
+If you want to use the `face-crop` tool, you will need to install the Python package for OpenCV:
 ```
-# with apt-get
 sudo apt-get install python-opencv
-
-# or with pip
-sudo apt-get install python-pip
-pip install --user opencv-python
 ```
 
 ## Windows
